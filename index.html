@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revela</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Revela"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#131314">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Pacifico&family=Playfair+Display:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--fundo:#131314;--alto:#202022;--mais:#303033;--texto:#fff;--soft:#b4b4ba;--acento:#c6f36b}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--fundo)}
+body{margin:0;position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--fundo);color:var(--texto);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:var(--alto);border-radius:22px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[hidden],.inicio .editor,body:not(.inicio) #inicio{display:none!important}
+#inicio{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;justify-content:center;padding:24px;width:min(100%,460px);margin:0 auto}
+#inicio h1{font-size:44px;margin:0;letter-spacing:-.03em;line-height:1}
+#inicio h1 i{font-style:normal;color:var(--acento)}
+#inicio p{margin:0 0 16px;color:var(--soft)}
+#inicio button{min-height:56px;border-radius:18px;font-size:17px}
+.cheio{background:var(--acento)!important;color:#131314!important}
+header{display:flex;gap:8px;padding:8px 12px;align-items:center}
+header button{padding:0 13px;min-width:44px}
+#salvar{margin-left:auto;padding:0 20px}
+main{flex:1;min-height:80px;display:grid;place-items:center;position:relative;padding:0 8px;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#previa{max-width:100%;max-height:100%;min-height:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#msg{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:8px 14px;border-radius:18px;background:#202022f0;font-size:13px;text-align:center;pointer-events:none;z-index:2}
+#msg:empty{display:none}#msg.erro{color:#ff9d94}
+.inicio main{display:none}
+.inicio #msg{display:none}
+#faixaVideo{display:flex;gap:10px;align-items:center;padding:6px 12px 0}
+#painel{display:flex;flex-direction:column;gap:6px;padding-top:6px;max-height:42vh;overflow-y:auto}
+#painel>*{flex:none}
+#barra{display:flex;gap:2px;padding:6px 8px 8px;overflow-x:auto;align-items:center;scrollbar-width:none}
+#barra strong{margin:0 auto;padding-right:90px}
+.ferr{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:66px;height:58px;padding:0 6px;font-size:11px;font-weight:500;color:var(--soft);border-radius:14px}
+.volta{background:none;padding:0 8px}
+.fileira,.tira{display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none;align-items:center}
+.fileira::-webkit-scrollbar,.tira::-webkit-scrollbar,#barra::-webkit-scrollbar{display:none}
+.chip{min-height:38px;border-radius:19px;background:none;color:var(--soft);padding:0 13px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--texto);color:#131314}
+.chip.acao{background:var(--mais);color:var(--texto)}
+.cartao{background:none;padding:0;border-radius:12px;width:72px;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--soft)}
+.cartao canvas{width:68px;height:85px;border-radius:12px;background:var(--alto);border:2px solid transparent}
+.cartao span{max-width:72px;overflow:hidden;text-overflow:ellipsis}
+.cartao[aria-pressed=true]{color:var(--acento)}
+.cartao[aria-pressed=true] canvas{border-color:var(--acento)}
+.lista{display:flex;flex-direction:column;gap:2px;max-height:190px;overflow-y:auto}
+.lista>*{flex:none}
+.slider{display:flex;align-items:center;gap:10px;padding:0 14px;height:42px}
+.rotulo{background:none;width:96px;padding:0;text-align:left;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;min-height:40px}
+.slider output{width:34px;text-align:right;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;height:40px;margin:0;background:none;-webkit-appearance:none;appearance:none;--v:0%}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acento) var(--v),var(--mais) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0009}
+input[type=range]::-moz-range-track{height:3px;background:var(--mais)}
+.cor{width:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid var(--mais)}
+.cor[aria-pressed=true]{border-color:var(--acento);border-width:3px}
+input[type=color]{width:44px;height:36px;border:0;background:none;padding:0;flex:none}
+textarea{margin:0 12px;background:var(--alto);border:0;border-radius:12px;padding:8px 12px;font-size:16px;resize:none}
+.emojis{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:2px;padding:0 12px;max-height:150px;overflow-y:auto}
+.emojis button{background:none;padding:0;font-size:26px}
+.nota{margin:0;padding:2px 14px;color:var(--soft);font-size:13px}
+dialog{border:0;border-radius:24px 24px 0 0;margin:auto auto 0;width:min(520px,100%);max-width:none;background:var(--alto);color:var(--texto);padding:22px 20px max(20px,env(safe-area-inset-bottom))}
+dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 6px}dialog p{color:var(--soft);margin:0 0 16px}
+dialog button{width:100%;margin-top:8px;background:var(--mais)}
+@media(min-width:900px){ /* computador: controles ao lado */
+ body:not(.inicio){display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 420px}
+ header{grid-area:1/1/2/3}main{grid-area:2/1/3/2;padding:8px 16px}#faixaVideo{grid-area:3/1}
+ aside{grid-area:2/2/4/3;display:flex;flex-direction:column;background:var(--alto);border-radius:16px 0 0 0;min-height:0}
+ #painel{flex:1;max-height:none;padding-top:12px}.lista{max-height:none}.fileira{flex-wrap:wrap}.tira{flex-wrap:wrap;overflow:visible}
+ #barra{flex-wrap:wrap;border-top:1px solid var(--mais)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body class="inicio">
+<div id="inicio">
+ <h1>Revela<i>.</i></h1>
+ <p>Filtros, efeitos e retoque para fotos e vídeos. Os arquivos não saem deste aparelho.</p>
+ <button id="abreFoto" class="cheio">Editar foto</button>
+ <button id="abreVideo">Editar vídeo</button>
+ <button id="abreColagem">Fazer colagem (2 a 4 fotos)</button>
+ <button id="continua" hidden>Continuar última edição</button>
+</div>
+<header class="editor">
+ <button id="fechar" aria-label="Fechar">✕</button>
+ <button id="desfaz" aria-label="Desfazer" disabled>↶</button>
+ <button id="refaz" aria-label="Refazer" disabled>↷</button>
+ <button id="salvar" class="cheio">Salvar</button>
+</header>
+<main class="editor"><canvas id="previa" aria-label="Prévia. Segure para ver o original."></canvas><p id="msg" role="status"></p></main>
+<div id="faixaVideo" class="editor" hidden><button id="tocar" aria-label="Tocar ou pausar">▶</button><input type="range" id="tempo" min="0" max="1" step="0.001" value="0" aria-label="Posição no vídeo"></div>
+<aside class="editor"><div id="painel"></div><nav id="barra" aria-label="Ferramentas"></nav></aside>
+<dialog id="pronta"><h2>Pronto</h2><p>Toque em Salvar e escolha <b>Salvar Imagem</b> ou <b>Salvar Vídeo</b>.</p><button id="partilha" class="cheio">Salvar</button><button id="prontaFecha">Fechar</button></dialog>
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+</body></html>
