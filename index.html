@@ -27,20 +27,20 @@ header button{padding:0 13px;min-width:44px}
 #salvar{margin-left:auto;padding:0 20px}
 main{flex:1;min-height:80px;display:grid;place-items:center;position:relative;padding:0 8px;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 #previa{max-width:100%;max-height:100%;min-height:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#msg{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:8px 14px;border-radius:18px;background:#202022f0;font-size:13px;text-align:center;pointer-events:none;z-index:2}
+#msg{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 68px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:8px 14px;border-radius:18px;background:#202022f0;font-size:13px;text-align:center;pointer-events:none;z-index:2}
 #msg:empty{display:none}#msg.erro{color:#ff9d94}
 .inicio main{display:none}
-.inicio #msg{display:none}
 #faixaVideo{display:flex;gap:10px;align-items:center;padding:6px 12px 0}
-#painel{display:flex;flex-direction:column;gap:6px;padding-top:6px;max-height:42vh;overflow-y:auto}
-#painel>*{flex:none}
-#barra{display:flex;gap:2px;padding:6px 8px 8px;overflow-x:auto;align-items:center;scrollbar-width:none}
-#barra strong{margin:0 auto;padding-right:90px}
-.ferr{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:66px;height:58px;padding:0 6px;font-size:11px;font-weight:500;color:var(--soft);border-radius:14px}
-.volta{background:none;padding:0 8px}
+.com-painel #painel{display:flex;flex-direction:column;gap:6px;padding-top:6px;height:216px;overflow-y:auto}
+#painel>*{flex:none}#painel>.lista{flex:1;min-height:96px}
+#barra{display:flex;scroll-padding-left:58px;gap:2px;padding:6px 8px 8px;overflow-x:auto;align-items:center;scrollbar-width:none;min-height:72px}
+#barra strong{margin:0 auto;padding-right:44px}
+.ferr{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:64px;height:58px;padding:0 6px;font-size:11px;font-weight:500;color:var(--soft);border-radius:14px}
+.ferr[aria-pressed=true]{color:var(--acento)}
+.volta{width:44px;padding:0;border-radius:14px;font-size:26px;line-height:1;position:sticky;left:0;z-index:1;margin-right:6px}
 .fileira,.tira{display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none;align-items:center}
 .fileira::-webkit-scrollbar,.tira::-webkit-scrollbar,#barra::-webkit-scrollbar{display:none}
-.chip{min-height:38px;border-radius:19px;background:none;color:var(--soft);padding:0 13px;font-size:14px}
+.chip{min-height:44px;border-radius:22px;background:none;color:var(--soft);padding:0 13px;font-size:14px}
 .chip[aria-pressed=true]{background:var(--texto);color:#131314}
 .chip.acao{background:var(--mais);color:var(--texto)}
 .cartao{background:none;padding:0;border-radius:12px;width:72px;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--soft)}
@@ -48,15 +48,38 @@ main{flex:1;min-height:80px;display:grid;place-items:center;position:relative;pa
 .cartao span{max-width:72px;overflow:hidden;text-overflow:ellipsis}
 .cartao[aria-pressed=true]{color:var(--acento)}
 .cartao[aria-pressed=true] canvas{border-color:var(--acento)}
-.lista{display:flex;flex-direction:column;gap:2px;max-height:190px;overflow-y:auto}
+.cartao{position:relative}.cartao.ajustavel canvas{filter:brightness(.55)}.cartao.ajustavel::after{content:'⚙';position:absolute;top:28px;font-size:22px;color:#fff}
+.preset{position:relative;flex:none}.preset .apaga{position:absolute;top:0;right:0;min-height:32px;width:32px;padding:0;border-radius:50%;background:#000c;font-size:13px}
+.selecionado{min-height:44px;justify-content:center}
+.var{background:none;padding:0;width:40px;min-height:44px;border-radius:8px}.var canvas{width:34px;height:42px;border-radius:8px;border:2px solid transparent;display:block;margin:auto}.var[aria-pressed=true] canvas{border-color:var(--acento)}
+.abas{display:flex;align-items:center}.abas .fileira{flex:1;text-transform:uppercase}.abas .chip{font-size:12px}.abas .chip[aria-pressed=true]{background:none;color:var(--texto);font-weight:800}
+.lupa{background:none;width:44px;padding:0;font-size:24px}
+input[type=search]{flex:1;min-height:44px;border:0;border-radius:22px;padding:0 16px;background:var(--alto);color:var(--texto);font:inherit;font-size:16px}
+.forma{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:76px;height:96px;padding:4px;border-radius:12px;border:2px solid transparent;font-size:12px}
+.forma i{display:block;height:32px;max-width:56px;border:2px solid currentColor;border-radius:4px}.forma small{color:var(--soft);font-size:10px}
+.forma[aria-pressed=true]{border-color:var(--acento);color:var(--acento)}
+.forma i.modelo{position:relative;width:48px;height:60px;border:0}.modelo b{position:absolute;border:1.5px solid currentColor}
+.estilo{font-size:18px}
+.corte{position:relative;margin:0 26px;height:56px;flex:none}.quadros{display:flex;height:100%;overflow:hidden;border-radius:8px;background:var(--alto)}.quadros canvas{flex:1;width:0;height:100%;object-fit:cover}
+.corte::after{content:'';position:absolute;top:0;bottom:0;left:var(--a);right:calc(100% - var(--b));border:3px solid var(--acento);border-radius:8px;pointer-events:none}
+.corte input{position:absolute;left:-12px;width:calc(100% + 24px);top:0;height:56px;pointer-events:none;z-index:1}
+.corte input[type=range]::-webkit-slider-runnable-track{height:56px;background:none}
+.corte input[type=range]::-webkit-slider-thumb{pointer-events:auto;width:24px;height:56px;margin:0;border-radius:6px;background:var(--acento);opacity:.85}
+.corte input[type=range]::-moz-range-thumb{pointer-events:auto;width:24px;height:56px;border-radius:6px;background:var(--acento)}
+.lista{display:flex;flex-direction:column;gap:2px;overflow-y:auto}
 .lista>*{flex:none}
-.slider{display:flex;align-items:center;gap:10px;padding:0 14px;height:42px}
-.rotulo{background:none;width:96px;padding:0;text-align:left;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;min-height:40px}
-.slider output{width:34px;text-align:right;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-input[type=range]{flex:1;height:40px;margin:0;background:none;-webkit-appearance:none;appearance:none;--v:0%}
-input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acento) var(--v),var(--mais) 0)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0009}
-input[type=range]::-moz-range-track{height:3px;background:var(--mais)}
+.slider{display:grid;grid-template-columns:1fr auto;padding:0 16px}
+.rotulo{background:none;justify-self:start;padding:0;text-align:left;font-size:13px;font-weight:600;min-height:24px}
+.slider output{align-self:center;font-size:13px;font-variant-numeric:tabular-nums}
+.slider input{grid-column:1/-1}
+input[type=range]{width:100%;height:30px;margin:0;background:none;-webkit-appearance:none;appearance:none}
+/* régua de tracinhos com traço no centro */
+.slider input::-webkit-slider-runnable-track{height:14px;background:linear-gradient(#fff9,#fff9) center/2px 14px no-repeat,repeating-linear-gradient(90deg,#fff4 0 1px,transparent 1px 8px) center/100% 8px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0009}
+.slider input::-webkit-slider-thumb{width:6px;height:24px;margin-top:-5px;border-radius:3px;background:var(--acento);box-shadow:none}
+.slider input::-moz-range-track{height:8px;background:repeating-linear-gradient(90deg,#fff4 0 1px,transparent 1px 8px)}
+.slider input::-moz-range-thumb{width:6px;height:24px;border:0;border-radius:3px;background:var(--acento)}
+#tempo{flex:1}#tempo::-webkit-slider-runnable-track{height:3px;background:var(--mais)}#tempo::-webkit-slider-thumb{margin-top:-10.5px}
 .cor{width:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid var(--mais)}
 .cor[aria-pressed=true]{border-color:var(--acento);border-width:3px}
 input[type=color]{width:44px;height:36px;border:0;background:none;padding:0;flex:none}
@@ -68,13 +91,25 @@ dialog{border:0;border-radius:24px 24px 0 0;margin:auto auto 0;width:min(520px,1
 dialog::backdrop{background:#000a}
 dialog h2{margin:0 0 6px}dialog p{color:var(--soft);margin:0 0 16px}
 dialog button{width:100%;margin-top:8px;background:var(--mais)}
-@media(min-width:900px){ /* computador: controles ao lado */
- body:not(.inicio){display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 420px}
- header{grid-area:1/1/2/3}main{grid-area:2/1/3/2;padding:8px 16px}#faixaVideo{grid-area:3/1}
+dialog{max-height:90vh}dialog h3{margin:12px 0 4px;font-size:14px}
+.grupo{display:flex;gap:6px}.grupo button{flex:1;margin:0;border-radius:12px;padding:0 6px;white-space:normal}.grupo button[aria-pressed=true]{background:var(--texto)}
+.perigo{color:#ff9d94}
+#mescla{margin-left:auto}#salvar{margin-left:0}#reverte{display:none;margin-left:auto}
+.controles #fechar,.controles #desfaz,.controles #refaz,.controles #salvar{visibility:hidden}.controles #reverte{display:block}.controles #mescla{margin-left:0}
+.limpo header,.limpo aside,.limpo #guarda,.segurando header,.segurando aside,.segurando #guarda{visibility:hidden}
+.ocupado #previa{opacity:.45}
+#guarda{position:absolute;right:12px;bottom:4px;width:44px;padding:0;background:#202022d0}
+.com-painel main{padding-bottom:52px}/* faixa do ＋, fora da foto */
+@media(min-width:900px),(orientation:landscape) and (max-height:560px){ /* computador e celular deitado: controles ao lado */
+ body:not(.inicio){display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) min(420px,48vw)}
+ header{grid-area:1/1/2/3}main{grid-area:2/1/3/2;padding:4px 16px}#faixaVideo{grid-area:3/1}
  aside{grid-area:2/2/4/3;display:flex;flex-direction:column;background:var(--alto);border-radius:16px 0 0 0;min-height:0}
- #painel{flex:1;max-height:none;padding-top:12px}.lista{max-height:none}.fileira{flex-wrap:wrap}.tira{flex-wrap:wrap;overflow:visible}
- #barra{flex-wrap:wrap;border-top:1px solid var(--mais)}
+ #painel,.com-painel #painel{flex:1;height:auto;min-height:0;overflow-y:auto;padding-top:8px}
+ #barra{flex-wrap:wrap;border-top:1px solid var(--mais);min-height:0;max-height:55%;overflow-y:auto}
+ .ferr{height:48px}header{padding:4px 12px}
 }
+@media(orientation:landscape) and (max-height:560px){#barra{flex-wrap:nowrap;max-height:none;min-height:60px;flex:none}#msg{left:26%}}
+@media(min-width:900px) and (min-height:561px){.fileira,.tira{flex-wrap:wrap}.tira{overflow:visible}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body class="inicio">
 <div id="inicio">
@@ -83,18 +118,25 @@ dialog button{width:100%;margin-top:8px;background:var(--mais)}
  <button id="abreFoto" class="cheio">Editar foto</button>
  <button id="abreVideo">Editar vídeo</button>
  <button id="abreColagem">Fazer colagem (2 a 4 fotos)</button>
+ <button id="abreCarrossel">Fazer carrossel</button>
  <button id="continua" hidden>Continuar última edição</button>
 </div>
 <header class="editor">
  <button id="fechar" aria-label="Fechar">✕</button>
  <button id="desfaz" aria-label="Desfazer" disabled>↶</button>
  <button id="refaz" aria-label="Refazer" disabled>↷</button>
+ <button id="reverte" aria-label="Voltar ao padrão">⟲</button>
+ <button id="mescla" aria-label="Mesclar camadas e ajustes">⧉</button>
  <button id="salvar" class="cheio">Salvar</button>
 </header>
-<main class="editor"><canvas id="previa" aria-label="Prévia. Segure para ver o original."></canvas><p id="msg" role="status"></p></main>
+<main class="editor"><canvas id="previa" aria-label="Prévia. Segure para ver o original."></canvas><button id="guarda" hidden aria-label="Guardar como filtro">＋</button><button id="cancela" hidden style="position:absolute;top:8px;right:12px;z-index:3">Cancelar</button></main>
+<p id="msg" role="status"></p>
 <div id="faixaVideo" class="editor" hidden><button id="tocar" aria-label="Tocar ou pausar">▶</button><input type="range" id="tempo" min="0" max="1" step="0.001" value="0" aria-label="Posição no vídeo"></div>
 <aside class="editor"><div id="painel"></div><nav id="barra" aria-label="Ferramentas"></nav></aside>
-<dialog id="pronta"><h2>Pronto</h2><p>Toque em Salvar e escolha <b>Salvar Imagem</b> ou <b>Salvar Vídeo</b>.</p><button id="partilha" class="cheio">Salvar</button><button id="prontaFecha">Fechar</button></dialog>
+<dialog id="pronta"><h2>Pronto</h2><p>Toque em Salvar e escolha <b>Salvar Imagem</b> ou <b>Salvar Vídeo</b>.</p><button id="partilha" class="cheio">Salvar</button><button id="qualidade">Qualidade e formato</button><button id="nova">Nova edição</button><button id="prontaFecha">Fechar</button></dialog>
+<dialog id="exporta" aria-label="Exportação"><div id="opcoes"></div><button id="exportaSalvar" class="cheio">Salvar</button><p id="estimativa" class="nota"></p><button id="exportaFecha">Cancelar</button></dialog>
+<dialog id="saida" aria-label="Sair"><button id="sai">Sair (a edição fica guardada)</button><button id="apagaSai" class="perigo">Apagar edição e sair</button><button id="recomecar">Recomeçar</button><button id="trocar">Trocar arquivo</button><button id="ficar">Cancelar</button></dialog>
+<dialog id="junta"><h2>Mesclar?</h2><p>Junta tudo o que você editou numa imagem só, para aplicar outra rodada por cima. Desfazer volta.</p><button id="juntaSim" class="cheio">Mesclar</button><button id="juntaNao">Cancelar</button></dialog>
 <script src="dados.js"></script>
 <script src="motor.js"></script>
 <script src="app.js"></script>
